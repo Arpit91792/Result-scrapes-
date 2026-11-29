@@ -15,6 +15,7 @@ import DownloadHistoryPage from './pages/DownloadHistoryPage';
 import SettingsPage from './pages/SettingsPage';
 import AdminPage from './pages/AdminPage';
 import TRConverterPage from './pages/TRConverterPage';
+import PdfToolsPage from './pages/PdfToolsPage';
 import NotFoundPage from './pages/NotFoundPage';
 
 function ProtectedRoute({ children }) {
@@ -60,6 +61,7 @@ function AppRoutes() {
                         <Route path="analytics" element={<AnalyticsPage />} />
                         <Route path="downloads" element={<DownloadHistoryPage />} />
                         <Route path="settings" element={<SettingsPage />} />
+                        <Route path="pdf-tools" element={<PdfToolsPage />} />
                   </Route>
                   <Route path="*" element={<NotFoundPage />} />
             </Routes>

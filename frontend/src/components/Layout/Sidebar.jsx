@@ -1,7 +1,9 @@
-import { NavLink, useLocation } from 'react-router-dom';
+import React from 'react';
+import { NavLink } from 'react-router-dom';
 import {
       Home, LayoutDashboard, Search, List, BarChart3,
-      Download, Settings, Shield, X, GraduationCap, FileText, FileSpreadsheet
+      Download, Settings, Shield, X, FileSpreadsheet,
+      Sparkles
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -10,16 +12,17 @@ const navItems = [
       { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
       { to: '/fetch-results', label: 'Fetch Results', icon: Search },
       { to: '/tr-converter', label: 'TR Converter', icon: FileSpreadsheet },
+      { to: '/pdf-tools', label: 'PDF Tools', icon: Shield },
       { to: '/enrollment-preview', label: 'Enrollment Preview', icon: List },
       { to: '/analytics', label: 'Analytics', icon: BarChart3 },
       { to: '/downloads', label: 'Download History', icon: Download },
       { to: '/settings', label: 'Settings', icon: Settings },
-      { to: '/admin', label: 'Admin Panel', icon: Shield },
+      { to: '/admin', label: 'Admin Panel', icon: Shield, adminOnly: true },
 ];
 
 export default function Sidebar({ open, onClose }) {
       const { user } = useAuth();
-      const visibleNavItems = navItems.filter(item => item.to !== '/admin' || user?.role === 'admin');
+      const visibleNavItems = navItems.filter(item => !item.adminOnly || user?.role === 'admin');
 
       return (
             <>
@@ -79,7 +82,7 @@ export default function Sidebar({ open, onClose }) {
 
                         {/* Footer */}
                         <div className="p-4 border-t border-navy-800 text-center">
-                              <p className="text-white/40 text-xs">SIRT Smart Result Manager v1.0</p>
+                              <p className="text-white/40 text-xs">Smart Result Manager v1.0</p>
                               <p className="text-white/30 text-[10px] mt-0.5">by Arpit Tripathi</p>
                         </div>
                   </aside>

@@ -14,6 +14,8 @@ const User = require('./models/User');
 const authRoutes = require('./routes/auth');
 const resultRoutes = require('./routes/results');
 const trConverterRoutes = require('./routes/trConverter');
+const fileConverterRoutes = require('./routes/fileConverter');
+const pdfToolsRoutes = require('./routes/pdfTools');
 const { setupSocketHandlers } = require('./socket/socketHandlers');
 
 const app = express();
@@ -52,6 +54,8 @@ app.use('/exports', express.static(path.join(__dirname, '../exports')));
 app.use('/api/auth', authRoutes);
 app.use('/api/results', resultRoutes);
 app.use('/api/tr-converter', trConverterRoutes);
+app.use('/api/file-converter', fileConverterRoutes);
+app.use('/api/pdf', pdfToolsRoutes);
 
 // ── Health ─────────────────────────────────────────────────────────────────────
 app.get('/api/health', (req, res) => {
