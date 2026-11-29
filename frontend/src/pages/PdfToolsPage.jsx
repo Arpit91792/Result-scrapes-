@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import {
   Merge, Scissors, Minimize2, FileText, Presentation, FileSpreadsheet,
   RotateCw, Hash, Stamp, Lock, Unlock, PenTool, Scan, CheckCircle2,
@@ -529,9 +530,9 @@ export default function PdfToolsPage() {
         })}
       </div>
 
-      {/* ── 12-STEP CONSISTENT STUDIO MODAL ── */}
-      {activeTool && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-fade-in overflow-y-auto">
+      {/* ── 12-STEP CONSISTENT STUDIO MODAL (Rendered at Root Portal to Cover Full Screen) ── */}
+      {activeTool && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-md animate-fade-in overflow-y-auto">
           <div className="bg-white dark:bg-navy-900 rounded-2xl shadow-2xl border border-gray-200 dark:border-navy-700 max-w-2xl w-full p-5 sm:p-6 relative my-8">
             {/* Close Button */}
             <button
@@ -1080,7 +1081,8 @@ export default function PdfToolsPage() {
               </div>
             )}
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
